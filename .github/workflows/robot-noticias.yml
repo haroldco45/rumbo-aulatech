@@ -1,0 +1,24 @@
+name: Robot de noticias
+on:
+  schedule:
+    - cron: '*/30 * * * *'
+  workflow_dispatch:
+  push:
+    paths: ['scripts/noticias.mjs', '.github/workflows/robot-noticias.yml']
+permissions:
+  contents: write
+concurrency: { group: robot, cancel-in-progress: false }
+jobs:
+  noticias:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 20 }
+      - run: node scripts/noticias.mjs
+      - name: Guardar
+        run: |
+          git config user.name "robot-vibras"
+          git config user.email "robot@users.noreply.github.com"
+          git add data/noticias.json
+          git diff --cached --quiet || (git commit -m "Noticias $(TZ=America/Bogota date '+%Y-%m-%d %H:%M') [skip netlify]" && git pull --rebase && git push)
