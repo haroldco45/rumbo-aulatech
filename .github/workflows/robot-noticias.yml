@@ -1,7 +1,7 @@
 name: Robot de noticias
 on:
   schedule:
-    - cron: '*/30 * * * *'
+    - cron: '13,43 * * * *'
   workflow_dispatch:
   push:
     paths: ['scripts/noticias.mjs', '.github/workflows/robot-noticias.yml']
